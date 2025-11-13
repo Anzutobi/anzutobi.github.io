@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>杏鸢（Anzutobi）</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Noto+Serif+SC:wght@300;400;700&family=Noto+Serif+JP:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --x: 50%;
+      --y: 50%;
+      --r: 80px;
+      --brightness: 0.78;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: 'Noto Serif SC', 'Merriweather', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, serif;
+      background: linear-gradient(180deg, #f797b8 0%, #86cced 100%);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .overlay{
+      content: '';
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background: radial-gradient(circle at var(--x) var(--y), rgba(194, 18, 242, 0.22) 0, rgba(67, 13, 87, 0) var(--r));
+      mix-blend-mode: multiply;
+  -webkit-mask-image: none; 
+  mask-image: none;
+    }
+    .container{
+      width:100%;
+      max-width:900px;
+      margin:48px 200px 48px 48px;
+      padding:28px 32px;
+      background: rgba(255,255,255,0.62);
+      border-radius:12px;
+      box-shadow: 0 8px 40px rgba(7,22,37,0.10);
+      backdrop-filter: blur(6px);
+      position:relative;
+    }
+    .visitor-counter{
+      position:absolute;
+      top:20px;
+      right:20px;
+      text-align:center;
+      z-index:10;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:4px;
+    }
+    .visitor-label-top,
+    .visitor-label-bottom{
+      font-size:0.85rem;
+      color:#063046;
+      font-weight:500;
+      margin:0;
+    }
+    .visitor-lock{
+      width:70px;
+      height:70px;
+      background:linear-gradient(135deg, #4caf50, #81c784);
+      border-radius:50%;
+      border:5px solid #2e7d32;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:
+        0 5px 14px rgba(76,175,80,0.4),
+        inset 0 2px 4px rgba(255,255,255,0.2),
+        inset 0 -2px 4px rgba(0,0,0,0.2);
+      font-family:'Noto Serif SC', serif;
+      font-size:1.2rem;
+      font-weight:700;
+      color:#fff;
+      text-shadow:1px 1px 3px rgba(0,0,0,0.5);
+      position:relative;
+      overflow:hidden;
+    }
+    .visitor-lock::before{
+      content:'';
+      position:absolute;
+      top:8px;
+      left:8px;
+      right:8px;
+      bottom:8px;
+      border-radius:50%;
+      border:2px solid rgba(255,255,255,0.3);
+      box-shadow:inset 0 1px 2px rgba(0,0,0,0.3);
+    }
+  .site-title{font-size:2rem;margin:0;color:#063046;font-weight:700;letter-spacing:0.6px}
+    .site-sub{margin:12px 0 24px;color:#053a55;opacity:0.95}
+    .intro{line-height:1.8;color:#05425a;margin-bottom:12px}
+    .links{list-style:none;padding:0;margin:0}
+  .links li{margin:6px 0}
+    .links a{color:#0b5870;text-decoration:none;font-weight:500}
+    .links a:hover{text-decoration:underline;color:#063046}
+    .links li.chinese:before{content:'♥';margin-right:8px;color:#d63384;font-size:0.9em}
+    .links li:not(.chinese){padding-left:20px}
+    .side-jp{
+      position:fixed;
+      right:12px;
+      top:48px;
+      bottom:48px;
+      width:180px;
+      z-index:30;
+      display:flex;
+      flex-direction:row;
+      align-items:flex-start;
+      font-family:'Noto Serif JP', 'Noto Serif SC', serif;
+      color:#063046;
+      pointer-events:auto;
+      text-align:center;
+      padding:8px 6px;
+      box-sizing:border-box;
+      background: rgba(255,255,255,0.02);
+      overflow:auto;
+    }
+    .side-jp .jp-wrap{
+      writing-mode:vertical-rl;
+      text-orientation:upright;
+      font-size:14px;
+      line-height:1.05;
+      margin-right:10px;
+      white-space:normal;
+      word-break:break-word;
+    }
+    .side-jp .jp-intro{
+      writing-mode:vertical-rl;
+      text-orientation:upright;
+      font-size:14px;
+      line-height:1.05;
+      white-space:normal;
+      word-break:break-word;
+    }
+    h1{margin:0 0 8px;font-size:1.6rem;color:#063046}
+    p{margin:0;color:#053a55;opacity:0.95}
+
+    .overlay.hidden{opacity:0}
+
+    @media (max-width:900px){
+      .container{margin:32px 48px 32px 28px;padding:18px}
+      .side-en{order:2;border-left:none;border-top:1px dashed rgba(6,48,70,0.06);padding-top:12px}
+      .side-jp{right:8px}
+    }
+    @media (max-width:520px){
+      .side-jp{display:none}
+      .container{margin:28px auto;padding:16px}
+    }
+  </style>
+</head>
+<body>
+  <div class="overlay" id="overlay"></div>
+
+  <div class="container" role="main">
+    <div class="visitor-counter">
+      <div class="visitor-label-top">您是第</div>
+      <div class="visitor-lock" id="visitor-lock">
+        <span id="visitor-number">0000</span>
+      </div>
+      <div class="visitor-label-bottom">位访客</div>
+    </div>
+    <header class="site-header">
+      <h1 class="site-title">杏鸢（Anzutobi）</h1>
+      <p class="site-sub">欢迎来到杏鸢（Anzutobi）的首页</p>
+      <p class="site-sub">Welcome to Anzutobi's Homepage.</p>
+    </header>
+
+    <section class="intro">这里是杏鸢，目前SYSU计科专业在读。这里是存放日常碎片的地方。你可以从下面的链接开始浏览：</section>
+    <section class="intro">This is Anzutobi, currently a computer science student at SYSU. This is a place to store daily fragments. You can start browsing from the links below:</section>
+
+    <nav aria-label="站内链接">
+      <ul class="links">
+        <li class="chinese"><a href="#">自留地——只为破晓前诗与夜风</a></li>
+        <li><a href="#">Reserved Land - Only for Poems and Night Breeze Before Dawn</a></li>
+        <li><a href="#">自分の呟き：夜明け前の詩と夜風のために</a></li>
+        <li class="chinese"><a href="#">关于我</a></li>
+        <li><a href="#">About Me</a></li>
+        <li><a href="#">私について</a></li>
+        <li class="chinese"><a href="#">归档</a></li>
+        <li><a href="#">Archive</a></li>
+        <li><a href="#">アーカイブ</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <aside class="side-jp" aria-label="日本語">
+    <div class="jp-intro">ここは杏鳶です。今、SYSUでコンピュータサイエンスを学んでいます。ここには日々の断片を置きます。</div>
+  </aside>
+
+  <script>
+    (function(){
+      const overlay = document.getElementById('overlay');
+      const root = document.documentElement;
+      let raf = null;
+      let latest = {x: window.innerWidth/2, y: window.innerHeight/2};
+      root.style.setProperty('--r', '80px');
+      root.style.setProperty('--brightness', '0.78');
+      root.style.setProperty('--x', latest.x + 'px');
+      root.style.setProperty('--y', latest.y + 'px');
+
+      function onMove(clientX, clientY){
+        latest.x = clientX;
+        latest.y = clientY;
+        if(!raf){
+          raf = requestAnimationFrame(update);
+        }
+        if(overlay.classList.contains('hidden')){
+          overlay.classList.remove('hidden');
+          overlay.style.opacity = '1';
+        }
+      }
+
+      function update(){
+        raf = null;
+        root.style.setProperty('--x', latest.x + 'px');
+        root.style.setProperty('--y', latest.y + 'px');
+      }
+
+      window.addEventListener('mousemove', (e)=> onMove(e.clientX, e.clientY));
+
+      window.addEventListener('touchmove', (e)=>{
+        const t = e.touches[0];
+        if(t) onMove(t.clientX, t.clientY);
+      }, {passive:true});
+
+      window.addEventListener('mouseleave', ()=> overlay.classList.add('hidden'));
+      window.addEventListener('blur', ()=> overlay.classList.add('hidden'));
+
+      window.addEventListener('mouseenter', (e)=>{
+        overlay.classList.remove('hidden');
+        onMove(e.clientX, e.clientY);
+      });
+
+      function adaptRadius(){
+        const base = Math.max(60, Math.min(window.innerWidth, window.innerHeight) * 0.12);
+        root.style.setProperty('--r', Math.round(base) + 'px');
+      }
+      adaptRadius();
+      window.addEventListener('resize', adaptRadius);
+      function updateVisitorCount(){
+        let count = localStorage.getItem('visitorCount') || 0;
+        count = parseInt(count) + 1;
+        localStorage.setItem('visitorCount', count);
+        const visitorNumber = document.getElementById('visitor-number');
+        const visitorNumberText = document.getElementById('visitor-number-text');
+        if(visitorNumber){
+          visitorNumber.textContent = count.toString().padStart(4, '0');
+        }
+        if(visitorNumberText){
+          visitorNumberText.textContent = count;
+        }
+      }
+      updateVisitorCount();
+    })();
+  </script>
+</body>
+</html>
